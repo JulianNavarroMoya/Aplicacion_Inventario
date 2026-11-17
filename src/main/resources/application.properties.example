@@ -1,0 +1,5 @@
+# Copia este fichero a application.properties y rellena la contraseña.
+# Las variables de entorno USER y PASSWORD tienen prioridad sobre estos valores.
+db.url=jdbc:mysql://localhost:3309/ad
+db.user=user
+db.password=

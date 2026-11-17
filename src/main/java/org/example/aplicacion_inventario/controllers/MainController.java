@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import org.example.aplicacion_inventario.data.DataSourceFactory;
 import org.example.aplicacion_inventario.data.EquipoJdbcDAO;
@@ -38,6 +39,18 @@ public class MainController implements Initializable {
                 Boolean.TRUE.equals(row.getValue().getDisponible()) ? "disponible" : "no disponible"));
 
         table.setPlaceholder(new Label("No hay equipos en el inventario"));
+
+        // Un clic sobre una fila abre la vista para modificar o eliminar.
+        table.setRowFactory(tv -> {
+            TableRow<Equipo> row = new TableRow<>();
+            row.setOnMouseClicked(event -> {
+                if (!row.isEmpty() && event.getClickCount() == 1) {
+                    EditController.setEquipo(row.getItem());
+                    SceneManager.goTo("edit");
+                }
+            });
+            return row;
+        });
 
         try {
             table.setItems(FXCollections.observableArrayList(dao().findAll()));

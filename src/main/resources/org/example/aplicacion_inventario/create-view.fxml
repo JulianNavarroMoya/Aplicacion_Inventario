@@ -27,29 +27,21 @@
                 <Image url="@imagenes/ordenador-personal.png" />
             </image>
         </ImageView>
-        <!-- Título centrado -->
         <Label text="FICHA DE EQUIPO">
             <font>
                 <Font name="System Bold" size="16.0" />
             </font>
         </Label>
-
-        <!-- Cuadrícula simétrica para que etiquetas y campos alineen perfectamente -->
         <GridPane alignment="CENTER" hgap="15.0" vgap="12.0">
             <columnConstraints>
-                <!-- Columna de Etiquetas alineadas a la derecha -->
                 <ColumnConstraints halignment="RIGHT" minWidth="90.0" prefWidth="100.0" />
-                <!-- Columna de campos que crecen uniformemente -->
                 <ColumnConstraints halignment="LEFT" hgrow="ALWAYS" minWidth="220.0" prefWidth="250.0" />
             </columnConstraints>
 
             <children>
                 <Label text="NOMBRE" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                 <TextField fx:id="txtName" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
                 <Label text="CATEGORIA" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-
-                <!-- Categorías coherentes con los datos iniciales de la base de datos -->
                 <ChoiceBox fx:id="choiceCategory" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1">
                     <items>
                         <FXCollections fx:factory="observableArrayList">
@@ -73,7 +65,6 @@
             </rowConstraints>
         </GridPane>
 
-        <!-- Botones centrados con espaciado simétrico -->
         <HBox alignment="CENTER" spacing="15.0">
             <children>
                 <Button contentDisplay="LEFT" mnemonicParsing="false" onAction="#save" prefHeight="40.0" prefWidth="130.0" text="GUARDAR">
